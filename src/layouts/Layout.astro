@@ -1,0 +1,124 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Best Home Inspection Services | Geneseo, IL',
+  description = 'Home inspector in Geneseo, Illinois. Thorough residential inspections. Call (309) 230-1180. 429 N College Ave.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1C2420" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink: #1c2420;
+    --ink-soft: #3d4a43;
+    --muted: #6b7870;
+    --line: #d7ddd8;
+    --paper: #f4f1ea;
+    --paper-2: #e8ebe6;
+    --white: #ffffff;
+    --forest: #2f5d3a;
+    --forest-hot: #3d7a4a;
+    --forest-deep: #1e3d27;
+    --moss: #5a8f62;
+    --display: 'Newsreader', Georgia, serif;
+    --font: 'Figtree', system-ui, sans-serif;
+    --radius: 12px;
+    --max: 1100px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea { font: inherit; }
+  h1, h2, h3, .display {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .wrap {
+    width: min(var(--max), calc(100% - 2rem));
+    margin-inline: auto;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 8px;
+    padding: 0.85rem 1.2rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, transform .15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--forest);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--forest-hot); }
+  .btn-dark {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-outline:hover {
+    border-color: var(--forest);
+    color: var(--forest);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255,255,255,.35);
+  }
+  .btn-ghost:hover {
+    border-color: #fff;
+    background: rgba(255,255,255,.06);
+  }
+  :focus-visible {
+    outline: 3px solid var(--forest-hot);
+    outline-offset: 2px;
+  }
+</style>

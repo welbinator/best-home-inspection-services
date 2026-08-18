@@ -1,0 +1,700 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+
+const phoneDisplay = '(309) 230-1180';
+const phoneTel = '3092301180';
+const address = '429 N College Ave, Geneseo, IL 61254';
+const mapsUrl =
+  'https://www.google.com/maps/search/?api=1&query=Best+Home+Inspection+Services+429+N+College+Ave+Geneseo+IL+61254';
+const dirsUrl =
+  'https://www.google.com/maps/dir/?api=1&destination=429+N+College+Ave+Geneseo+IL+61254';
+
+const checks = [
+  {
+    title: 'Pre-purchase home inspections',
+    blurb: 'A clear-eyed look at the property before you buy — so surprises show up on paper, not after closing.',
+  },
+  {
+    title: 'Major systems walkthrough',
+    blurb: 'Structure, roof, exterior, plumbing, electrical, HVAC, and interior living spaces reviewed with a practical eye.',
+  },
+  {
+    title: 'Written findings',
+    blurb: 'Walk away with documentation you can share with your agent, seller, or contractor.',
+  },
+  {
+    title: 'Local Geneseo service',
+    blurb: 'Based at 429 N College Ave — serving homebuyers and homeowners in Geneseo and nearby Henry County communities.',
+  },
+];
+---
+
+<Layout>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href={`${base}#top`} aria-label="Best Home Inspection Services home">
+        <img src={`${base}favicon.svg`} alt="" width="40" height="40" />
+        <span>
+          <strong>Best Home Inspection Services</strong>
+          <em>Geneseo, Illinois</em>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href={`${base}#services`}>Services</a>
+        <a href={`${base}#process`}>How it works</a>
+        <a href={`${base}#visit`}>Visit</a>
+        <a href={`${base}#contact`}>Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href={`tel:${phoneTel}`}>Schedule a call</a>
+        <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="sr-only">Menu</span>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" hidden>
+      <a href={`${base}#services`}>Services</a>
+      <a href={`${base}#process`}>How it works</a>
+      <a href={`${base}#visit`}>Visit</a>
+      <a href={`${base}#contact`}>Contact</a>
+      <a class="btn btn-primary" href={`tel:${phoneTel}`}>Call {phoneDisplay}</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO: copy LEFT + photo RIGHT (opposite of tire-shop photo-left) -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Home inspector · Geneseo, IL</p>
+          <h1>Know the house before you commit.</h1>
+          <p class="lede">
+            Best Home Inspection Services helps buyers and homeowners understand condition with a
+            careful on-site inspection and clear follow-up. Call to book or ask what’s included for
+            your property.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href={`tel:${phoneTel}`}>Call {phoneDisplay}</a>
+            <a class="btn btn-outline" href={`${base}#contact`}>Request an inspection</a>
+          </div>
+          <div class="proof">
+            <span class="stars" aria-label="4.6 stars">★★★★★</span>
+            <p><strong>4.6</strong> on Google · 10 reviews</p>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img
+            src={`${base}images/streetview.jpg`}
+            alt="Exterior of 429 N College Avenue in Geneseo, Illinois — Best Home Inspection Services location"
+            width="1024"
+            height="682"
+          />
+          <figcaption>429 N College Ave · Geneseo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="wrap trust-row">
+        <div><strong>Home inspector</strong><span>Google Business category</span></div>
+        <div><strong>Geneseo base</strong><span>429 N College Ave</span></div>
+        <div><strong>Tue 8–6:30</strong><span>Hours verified on listing</span></div>
+        <div><strong>Call to book</strong><span>{phoneDisplay}</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">What we do</p>
+          <h2>Inspection help grounded in the property in front of you.</h2>
+          <p class="section-sub">
+            No public menu of packages or prices is listed online — call for availability and what’s
+            right for your home or purchase.
+          </p>
+        </div>
+        <ul class="check-list">
+          {
+            checks.map((c) => (
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <div>
+                  <h3>{c.title}</h3>
+                  <p>{c.blurb}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>Simple path from call to report.</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>Call or message</h3>
+            <p>Share the property address, timing, and whether you’re buying, selling, or checking a home you already own.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>On-site inspection</h3>
+            <p>A thorough walkthrough of the home’s major accessible systems and structure.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Clear findings</h3>
+            <p>Get documentation you can use in negotiations or repair planning.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <p class="kicker">Visit / call</p>
+          <h2>Geneseo office location</h2>
+          <dl class="facts">
+            <div>
+              <dt>Address</dt>
+              <dd><a href={mapsUrl} target="_blank" rel="noopener">{address}</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={`tel:${phoneTel}`}>{phoneDisplay}</a></dd>
+            </div>
+            <div>
+              <dt>Hours (verified)</dt>
+              <dd>
+                Tuesday 8:00 AM – 6:30 PM
+                <em class="fine">Full weekly hours aren’t published yet — call for other days</em>
+              </dd>
+            </div>
+            <div>
+              <dt>Plus code</dt>
+              <dd>FR5R+7F Geneseo, Illinois</dd>
+            </div>
+          </dl>
+          <div class="visit-actions">
+            <a class="btn btn-primary" href={dirsUrl} target="_blank" rel="noopener">Directions</a>
+            <a class="btn btn-outline" href={mapsUrl} target="_blank" rel="noopener">Open in Maps</a>
+          </div>
+        </div>
+        <div class="map-panel">
+          <p class="map-kicker">Service base</p>
+          <h3>429 N College Avenue</h3>
+          <p>Geneseo, Illinois 61254</p>
+          <a href={mapsUrl} target="_blank" rel="noopener">View on Google Maps →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Request an inspection.</h2>
+          <p class="section-sub">
+            Include the property address and preferred timing. For the fastest reply, call.
+          </p>
+          <a class="btn btn-dark" href={`tel:${phoneTel}`}>Call {phoneDisplay}</a>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="website_hp">Website</label>
+            <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" />
+          </div>
+          <label>
+            Name
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <div class="two">
+            <label>
+              Email
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+            <label>
+              Phone
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+          </div>
+          <label>
+            Message
+            <textarea
+              name="message"
+              rows="5"
+              required
+              placeholder="Property address + when you need the inspection"
+            ></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit" id="contactSubmit">Send request</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Best Home Inspection Services</strong>
+        <p>Home inspector · Geneseo, Illinois</p>
+      </div>
+      <div class="footer-links">
+        <a href={`tel:${phoneTel}`}>{phoneDisplay}</a>
+        <a href={mapsUrl} target="_blank" rel="noopener">{address}</a>
+      </div>
+      <p class="legal">© {new Date().getFullYear()} Best Home Inspection Services</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-primary" href={`tel:${phoneTel}`}>Call</a>
+    <a class="btn btn-outline" href={`${base}#contact`}>Message</a>
+  </div>
+</Layout>
+
+<style>
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); border: 0;
+  }
+  .site-header {
+    background: var(--ink);
+    color: #e8efe9;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 70px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+    color: #fff;
+  }
+  .brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+  .brand strong {
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+  .brand em {
+    font-style: normal;
+    color: #9fb3a4;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .desktop-nav {
+    display: none;
+    gap: 1.15rem;
+    font-weight: 600;
+    color: #c5d4ca;
+    font-size: 0.93rem;
+  }
+  .desktop-nav a:hover { color: #fff; }
+  .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .header-cta { display: none; padding: 0.65rem 0.95rem; }
+  .nav-toggle {
+    width: 42px; height: 42px; border-radius: 8px;
+    border: 1px solid #3a4740; background: #24302a;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5px; cursor: pointer;
+  }
+  .nav-toggle span:not(.sr-only) {
+    display: block; width: 16px; height: 2px; background: #fff;
+  }
+  .mobile-nav {
+    display: grid; gap: 0.2rem; padding: 0.35rem 1rem 1rem;
+    border-top: 1px solid #2f3b35; background: #161d1a;
+  }
+  .mobile-nav[hidden] { display: none !important; }
+  .mobile-nav a { padding: 0.7rem 0.3rem; font-weight: 600; color: #e8efe9; }
+
+  .hero {
+    padding: 2.5rem 0 2.75rem;
+    background: var(--paper);
+  }
+  .hero-grid {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+  }
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--forest);
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    max-width: 14ch;
+  }
+  .lede {
+    margin: 0 0 1.25rem;
+    max-width: 34rem;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+  .hero-ctas {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.1rem;
+  }
+  .proof {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+    color: var(--muted); font-size: 0.92rem;
+  }
+  .proof p { margin: 0; }
+  .stars { color: var(--forest); letter-spacing: 0.05em; }
+
+  .hero-photo {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #ddd;
+    box-shadow: 0 14px 40px rgba(28, 36, 32, 0.1);
+  }
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+  .hero-photo figcaption {
+    padding: 0.55rem 0.85rem;
+    background: var(--ink);
+    color: #c5d4ca;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .trust {
+    background: var(--forest-deep);
+    color: #fff;
+    padding: 1.15rem 0;
+  }
+  .trust-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1.2rem;
+  }
+  .trust-row strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.15rem;
+  }
+  .trust-row span {
+    color: #a8c4b0;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .section { padding: 3.5rem 0; }
+  .section-head { max-width: 38rem; margin-bottom: 1.5rem; }
+  .kicker {
+    margin: 0 0 0.45rem;
+    color: var(--forest);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .section h2 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  }
+  .section-sub {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .check-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.05rem 1.1rem;
+  }
+  .check {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: #e4f0e6;
+    color: var(--forest);
+    display: grid; place-items: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .check-list h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.2rem;
+  }
+  .check-list p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .process {
+    background: var(--paper-2);
+    border-block: 1px solid var(--line);
+  }
+  .steps {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .steps li {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.15rem 1.2rem;
+  }
+  .num {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.4rem;
+    color: var(--forest);
+    margin-bottom: 0.35rem;
+  }
+  .steps h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+  .steps p { margin: 0; color: var(--ink-soft); }
+
+  .visit-grid, .contact-grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .facts {
+    margin: 1.1rem 0 1.2rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .facts div {
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts dt {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .facts dd { margin: 0; font-weight: 700; font-size: 1.05rem; }
+  .facts a:hover { color: var(--forest); }
+  .fine {
+    display: block;
+    margin-top: 0.25rem;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .visit-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .map-panel {
+    background: var(--ink);
+    color: #d5e0d8;
+    border-radius: 16px;
+    padding: 1.45rem;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .map-kicker {
+    margin: 0 0 0.35rem;
+    color: var(--moss);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+  }
+  .map-panel h3 {
+    margin: 0 0 0.3rem;
+    color: #fff;
+    font-size: 1.65rem;
+  }
+  .map-panel p { margin: 0 0 0.9rem; }
+  .map-panel a {
+    font-weight: 700;
+    color: #fff;
+    border-bottom: 2px solid var(--forest-hot);
+    align-self: flex-start;
+    padding-bottom: 0.1rem;
+  }
+
+  .contact {
+    background: var(--white);
+    border-top: 1px solid var(--line);
+  }
+  .contact-form {
+    display: grid;
+    gap: 0.85rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.15rem;
+  }
+  .contact-form label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.85rem 0.9rem;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: 2px solid var(--forest);
+    border-color: transparent;
+  }
+  .two { display: grid; gap: 0.85rem; }
+  .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  .form-status { margin: 0; min-height: 1.25em; font-weight: 600; color: var(--muted); }
+  .form-status.ok { color: #2f5d3a; }
+  .form-status.err { color: #9b1c1c; }
+
+  .site-footer {
+    background: var(--ink);
+    color: #a8b8ae;
+    padding: 2.1rem 0 6.4rem;
+  }
+  .footer-inner { display: grid; gap: 0.9rem; }
+  .footer-inner strong {
+    color: #fff;
+    font-family: var(--display);
+    font-size: 1.1rem;
+  }
+  .footer-inner p { margin: 0.2rem 0 0; }
+  .footer-links {
+    display: flex; flex-wrap: wrap; gap: 0.8rem 1.1rem; font-weight: 600;
+  }
+  .footer-links a:hover { color: #fff; }
+  .legal { font-size: 0.84rem; color: #7a8a80; }
+
+  .mobile-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+    padding: 0.65rem 0.8rem calc(0.65rem + env(safe-area-inset-bottom));
+    background: rgba(244, 241, 234, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 800px) {
+    .desktop-nav { display: flex; }
+    .header-cta { display: inline-flex; }
+    .nav-toggle { display: none; }
+    .mobile-nav { display: none !important; }
+    .hero { padding: 3.5rem 0 3.25rem; }
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 2.5rem;
+    }
+    .trust-row { grid-template-columns: repeat(4, 1fr); }
+    .check-list { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .visit-grid, .contact-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.4rem;
+    }
+    .two { grid-template-columns: 1fr 1fr; }
+    .mobile-bar { display: none; }
+    .site-footer { padding-bottom: 2.4rem; }
+    .footer-inner { grid-template-columns: 1.3fr 1fr; }
+    .legal { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    if (open) menu?.setAttribute('hidden', '');
+    else menu?.removeAttribute('hidden');
+  });
+  menu?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('hidden', '');
+    });
+  });
+
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  const status = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('contactSubmit') as HTMLButtonElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !status || !submitBtn) return;
+    status.textContent = 'Sending…';
+    status.className = 'form-status';
+    submitBtn.disabled = true;
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get('name') || ''),
+      email: String(fd.get('email') || ''),
+      phone: String(fd.get('phone') || ''),
+      message: String(fd.get('message') || ''),
+      website_hp: String(fd.get('website_hp') || ''),
+    };
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error(data.error || 'Something went wrong');
+      status.textContent = data.note || 'Thanks — we got your message.';
+      status.className = 'form-status ok';
+      form.reset();
+    } catch (err) {
+      status.textContent = err instanceof Error ? err.message : 'Could not send. Please call us.';
+      status.className = 'form-status err';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
